@@ -1,0 +1,22 @@
+name: 每日微信推送
+
+on:
+  schedule:
+    # GitHub Actions 使用 UTC；北京时间 07:30 = UTC 23:30（前一天）
+    - cron: "30 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Send to WeChat via Server酱
+        env:
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+        run: python push.py
